@@ -1,0 +1,22 @@
+# Security fixes can open immediately. The seven-day wait applies to routine releases.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/data_sources"
+    schedule:
+      interval: "weekly"
+      day: "friday"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      pip-security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      pip-routine:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      pip-major:
+        patterns: ["*"]
+        update-types: ["major"]
